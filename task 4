@@ -1,0 +1,106 @@
+n = int(input("n = ")) 
+
+print(f"Enter {n} array elements:") 
+
+arr = [int(input()) for _ in range(n)] 
+
+print("Original array:", arr) 
+
+min_element = arr[0] 
+
+for i in range(1, n): 
+
+    if arr[i] < min_element: 
+
+        min_element = arr[i] 
+
+print("Minimum element:", min_element) 
+
+======================================================================
+
+n = 7 
+
+a = [] 
+
+for i in range(n): 
+
+    row = [] 
+
+    for j in range(n): 
+
+        if j >= i: 
+
+            row.append(j - i + 1) 
+
+        else: 
+
+            row.append(0) 
+
+    a.append(row) 
+
+for row in a: 
+
+    print(*row) 
+===========================================================================
+
+def delete_elements(): 
+
+    A = list(map(int, input('Enter a list: ').split())) 
+
+    print("Original list:", A) 
+
+    if len(A) < 4: 
+
+        print("List must have at least 4 elements") 
+
+        return A 
+
+    del A[1] 
+
+    del A[-2] 
+
+    print("List after deletion:", A) 
+
+    return A 
+
+delete_elements() 
+
+===============================================================================
+
+def find_top_five(): A = list(map(int, input('Enter a list: ').split())) 
+
+print("Original list:", A) 
+ 
+if len(A) < 5: 
+   print("List must have at least 5 elements") 
+   return A[:] 
+ 
+sorted_list = sorted(A, reverse=True) 
+ 
+top_five = sorted_list[:5] 
+ 
+print("First five maximum elements:", top_five) 
+return top_five 
+ 
+
+find_top_five() 
+
+=====================================================================
+
+def analyze_text(): text = input("Enter a text: ") 
+
+text_lower = text.lower() 
+print("Text:", text) 
+from collections import Counter 
+letter_count = Counter(text_lower) 
+multiple_letters = {char for char, count in letter_count.items()  
+                  if char.isalpha() and count >= 2} 
+ 
+single_letters = {char for char, count in letter_count.items()  
+                if char.isalpha() and count == 1} 
+ 
+print("Letters that appear at least twice:", sorted(multiple_letters)) 
+print("Letters that appear only once:", sorted(single_letters)) 
+ 
+return multiple_letters, single_letters 
+analyze_text()
